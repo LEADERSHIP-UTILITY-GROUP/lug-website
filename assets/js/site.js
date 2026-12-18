@@ -39,7 +39,7 @@ if (notice) {
   let timer;
   document.querySelectorAll('[data-future]').forEach(a => a.onclick = e => {
     e.preventDefault();
-    notice.textContent = a.dataset.future + ' is planned for a subsequent page. This is a homepage-only preview.';
+    notice.textContent = a.dataset.future + ' is planned for a subsequent page.';
     notice.hidden = false;
     clearTimeout(timer);
     timer = setTimeout(() => { notice.hidden = true; }, 4500);
