@@ -19,5 +19,5 @@ The homepage uses warm ivory #F8F6F0 as the page background. All illustrations n
 - All three lower illustrations have fully transparent perimeter pixels. Fully opaque pixels are identical to the original.
 - Original hero, wordmark and favicon bytes preserved.
 - Visual before/after comparison at representative display sizes inspected; no significant subject loss or rectangular backdrop apparent.
-- Live v8 baseline inspected in browser; post-release page and asset loading need verification after deployment.
-- Local full-page screenshot test could not run because local Chromium executable is unavailable. Responsive redesign and optimization of high-resolution image download size remain separate work.
+- Live release e22fb77 was visually inspected on 2026-12-17: all artwork loaded at intended dimensions and all background blocks were removed.
+- Responsive layout refinement, trimming transparent padding and optimization of high-resolution image download size remain pending. The active asset inventory above describes the deployed files, not proposed replacements.
