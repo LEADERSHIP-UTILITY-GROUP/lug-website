@@ -1,5 +1,14 @@
 document.documentElement.classList.add('js');
 
+// The top separator is visible only before the sticky header starts following the scroll.
+const siteHeader = document.querySelector('header');
+if (siteHeader) {
+  const syncHeader = () => siteHeader.classList.toggle('is-scrolled', window.scrollY > 0);
+  syncHeader();
+  window.addEventListener('scroll', syncHeader, { passive: true });
+  window.addEventListener('pageshow', syncHeader);
+}
+
 // Homepage-only animated headline. Other pages can share this script.
 const phrase = document.getElementById('phrase');
 if (phrase) {
