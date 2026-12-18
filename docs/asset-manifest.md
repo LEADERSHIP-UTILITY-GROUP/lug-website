@@ -35,4 +35,4 @@ The approved taller console illustration is a stylized product representation, n
 | `assets/images/icons/compliance.svg` | 24 × 24 viewBox | 306 | `c221b350601f623d3baf6f69cf42f7f354dd544e5bc45dae450f6e16afe55294` |
 | `assets/images/icons/professional-services.svg` | 24 × 24 viewBox | 357 | `cc94a366c5a151a4691bf6734069a2c83cfdc2d8a7dc018676b2e03647921e4b` |
 
-All production paths are stable (no version suffixes). Release QC: approved desktop preview, exact source/glyph verification, transparent crop and encoding check, markup, local references and JS checks; independent mobile visual review remains outstanding.
+All production paths are stable (no version suffixes). Release QC: approved desktop preview, exact source/glyph verification, transparent crop and encoding check, markup, local references and JS checks; live desktop verified the 410 × 317 rendered console without distortion, visible glyphs, all six tabs and consistent wrapper alignment. Independent mobile visual review remains outstanding.
