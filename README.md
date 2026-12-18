@@ -12,15 +12,16 @@ Live site: [lug.io](https://lug.io/). Repository: LEADERSHIP-UTILITY-GROUP/lug-w
 ## Repository structure
 
 - `index.html` — homepage.
-- Shared CSS and JS are approved and will be introduced with the next homepage layout revision; the current deployed homepage retains inline CSS and JS.
-- `assets/images/` — production images with descriptive versioned filenames. Retain prior versions for rollback, not as redundant active references.
+- `assets/css/site.css` — reusable marketing website styles and responsive layout.
+- `assets/js/site.js` — shared navigation, homepage headline animation and temporary placeholder link behavior.
+- `assets/images/` — production images with stable descriptive filenames. Ordinal prefixes are permitted; no version suffixes. Git history retains prior versions.
 - `docs/` — canonical design and operating records.
 - `our-story/`, `team/`, and `privacy/` — pre-existing pages, not yet reconciled with the new marketing site.
 
 ## Current work and priorities
 
 1. Background normalization: deployed and visually verified on 2026-12-17 (prior commit `e22fb77`). Images have real alpha; no background-blend workaround.
-2. **In preparation — homepage refinement:** compact 1100px content width; trimmed illustration canvas; alternate artwork right/left/right/left; top-aligned headings/art; mobile headline → image → body; shared styles and JS. Not deployed; publish only with express approval and confirm live rendering after deployment.
+2. Homepage refinement: single shared 900px desktop maximum content width for the header, every section, footer and future pages; consistent mobile gutters and a 600px mobile maximum; sticky header with anchor offset; compact intro internal grid; trimmed illustration canvas; alternate artwork right/left/right/left; top-aligned headline ink/artwork; mobile headline → image → body; shared styles and JS. Approved for publication on 2026-12-17; verify live rendering after deployment. Rollback baseline: cb9350183881ab7137c7972befe94da6122de070.
 3. **What We Do**: next page, based on current product/module brief. Use capability-and-benefit positioning rather than feature or AI buzzword lists.
 4. Then Who We Serve, Who We Are, Careers and Contact. Footer/navigation links and pricing/sign-in will be handled at the appropriate stage. No premature availability/pricing promises.
 5. Finish multi-viewport QC and performance pass, including optimized image encodings. Do not regenerate approved illustrations without authorization.
