@@ -36,3 +36,18 @@ The approved taller console illustration is a stylized product representation, n
 | `assets/images/icons/professional-services.svg` | 24 × 24 viewBox | 357 | `cc94a366c5a151a4691bf6734069a2c83cfdc2d8a7dc018676b2e03647921e4b` |
 
 All production paths are stable (no version suffixes). Release QC: approved desktop preview, exact source/glyph verification, transparent crop and encoding check, markup, local references and JS checks; live desktop verified the 410 × 317 rendered console without distortion, visible glyphs, all six tabs and consistent wrapper alignment. Independent mobile visual review remains outstanding.
+
+## Who We Serve (approved 2026-12-18)
+
+The six full-color engraved sector illustrations match the approved V2 preview exactly, with only their labels and order updated. Source masters retained in design library: `Six engraved emblems of expertise.png` (1536 × 1024; SHA-256 `60b1b6f911a723663daffa7ffe771669342a6fa602556fd80949cbb3dc5d7919`; Library ID `libfile_39830edcedb4819193497c55b0f439c1`) and the replacement civic image `Compact classical town hall.png` (1254 × 1254; SHA-256 `0056288adf2eebd60a9f2626f99906a2ea4c01f34547861d0587182906c868b7`; Library ID `libfile_691a5f50dfe08191bf38fd65c820e026`). Cropped to meaningful alpha bounds (>4) plus a seven-pixel safety margin; quality 94 WebP with transparent alpha. Sector illustrations live separately from module glyphs, with stable filenames based on the approved labels.
+
+| Active asset | Dimensions | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| `assets/images/sectors/accounting-finance.webp` | 443 × 381 | 72,530 | `ee71fe20f23d60198641150f4ee7cd0d43745f0e814774a2fc63a405148be368` |
+| `assets/images/sectors/architecture-engineering.webp` | 365 × 444 | 39,478 | `67666677e9ca9fd6142abf1b1b98b9c56a9b80f8ab942d3a876b874d566ce1df` |
+| `assets/images/sectors/civic-community.webp` | 1140 × 751 | 269,658 | `a67d2b99d8396571aede90491ebcaf56c177c0da0b8d28e7cf893ddb95252059` |
+| `assets/images/sectors/education.webp` | 475 × 398 | 77,220 | `9581a40314e8f6ae40a50b5d0967212a80e92dd851f1a6e89fefcacd63740edb` |
+| `assets/images/sectors/law.webp` | 431 × 424 | 63,434 | `765bbc04100fd00a89e3501af80e5e504c44c18534fe225862236703f408fcc3` |
+| `assets/images/sectors/medical-dental.webp` | 411 × 437 | 68,160 | `eb5c5802127f13c5d7546cc90240cc01199183d00ecc40c22851a4f609a0ed46` |
+
+Pax approved the desktop preview and final taxonomy; verified byte-for-byte against the approved preview, dimensions, alpha, reference integrity and title order. Mobile layout defined as two columns at the shared mobile breakpoint; independent mobile visual review outstanding.
