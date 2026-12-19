@@ -61,4 +61,4 @@ Approved navy engraved portrait illustrations, separate from HTML; masters retai
 | `assets/images/founders/james.webp` | 432 × 533 | 77,276 | `a9bd88d2973833028b294becf8d1e70ff5607dc6477384cf659aac4b47f3d783` |
 | `assets/images/founders/william.webp` | 432 × 540 | 89,632 | `2dc911f763392566c1d7808f22154a15ac56a173c61491053bb4d2c17bd9568e` |
 
-QC: user reviewed desktop preview and approved unchanged portrait sizing. Source validation confirmed exact portrait bytes and alpha, intrinsic dimensions, shared CSS and navigation; independent pre-deployment browser rendering unavailable. Live checks pending.
+QC: user reviewed desktop preview and approved unchanged portrait sizing. Source validation confirmed exact portrait bytes and alpha, intrinsic dimensions, shared CSS and navigation; independent pre-deployment browser rendering unavailable. Live desktop QC passed after commit 05cea4e68a2e50c6fdf1924a1344b15f4350274b (1363 × 936 CSS viewport): both portraits loaded at 108px width without distortion, emblem and wordmark loaded, 900px shared wrappers aligned. Mobile breakpoint CSS verified at source level; independent mobile browser review remains outstanding.
