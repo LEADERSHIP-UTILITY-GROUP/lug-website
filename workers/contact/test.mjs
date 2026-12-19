@@ -1,0 +1,34 @@
+import worker from './worker.mjs';
+import assert from 'node:assert/strict';
+const origin='https://lug.io', url=origin+'/api/contact';
+let sent=[], verification={success:true,hostname:'lug.io',action:'contact'}, allowed=true;
+globalThis.fetch=async (u, req)=>{
+  assert.equal(u,'https://challenges.cloudflare.com/turnstile/v0/siteverify');
+  assert.equal(req.body.get('secret'),'mock-secret');
+  return Response.json(verification);
+};
+const env={TURNSTILE_SECRET_KEY:'mock-secret',CONTACT_RATE_LIMITER:{limit:async ({key})=>({success:allowed})},EMAIL:{send:async email=>{sent.push(email);return {messageId:'fake'};}}};
+const fields={name:'Test visitor',email:'person@example.com',organization:'Test',inquiry:'other',message:'Hello',token:'valid'};
+const request=(data=fields,options={})=>new Request(url,{method:'POST',headers:{Origin:origin,'CF-Connecting-IP':'192.0.2.1','Content-Type':'application/json',...options.headers},body:typeof data==='string'?data:JSON.stringify(data)});
+async function check(req,expected,customEnv=env){const r=await worker.fetch(req,customEnv);assert.equal(r.status,expected);return r;}
+await check(new Request(url),405);
+await check(new Request(url+'?test=1'),405);
+await check(new Request('https://other.example/api/contact'),404);
+await check(request(),200);
+assert.equal(sent.length,1);assert.equal(sent[0].to,'info@lug.io');assert.equal(sent[0].replyTo,fields.email);assert.equal(sent[0].from.email,'website@notifications.lug.io');
+await check(request({...fields,token:''}),400);
+await check(request({...fields,website:'trap'}),400);
+await check(request({...fields,inquiry:'unsupported'}),400);
+await check(request({...fields,email:'a@example.com\r\nCc:test@x.com'}),400);
+await check(request({...fields,message:'X'.repeat(4001)}),400);
+await check(request('x'.repeat(25000)),400);
+await check(request(fields,{headers:{Origin:'https://other.example'}}),403);
+await check(request(fields,{headers:{'Content-Type':'text/plain'}}),415);
+await check(request(),503,{...env,EMAIL:null});
+allowed=false;await check(request(),429);allowed=true;
+verification={success:false};await check(request(),403);
+verification={success:true,hostname:'other.example',action:'contact'};await check(request(),403);
+verification={success:true,hostname:'lug.io',action:'other'};await check(request(),403);
+verification={success:true,hostname:'lug.io',action:'contact'};
+await check(request(),502,{...env,EMAIL:{send:async()=>{throw Object.assign(new Error('provider'),{code:'E_TEST'});}}});
+assert.equal(sent.length,1);console.log('19 status checks passed; fixed recipient, reply-to and sender verified; invalid requests sent no email.');

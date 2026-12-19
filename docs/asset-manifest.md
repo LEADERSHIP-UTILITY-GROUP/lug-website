@@ -62,3 +62,14 @@ Approved navy engraved portrait illustrations, separate from HTML; masters retai
 | `assets/images/founders/william.webp` | 432 × 540 | 89,632 | `2dc911f763392566c1d7808f22154a15ac56a173c61491053bb4d2c17bd9568e` |
 
 QC: user reviewed desktop preview and approved unchanged portrait sizing. Source validation confirmed exact portrait bytes and alpha, intrinsic dimensions, shared CSS and navigation; independent pre-deployment browser rendering unavailable. Live desktop QC passed after commit 05cea4e68a2e50c6fdf1924a1344b15f4350274b (1363 × 936 CSS viewport): both portraits loaded at 108px width without distortion, emblem and wordmark loaded, 900px shared wrappers aligned. Mobile breakpoint CSS verified at source level; independent mobile browser review remains outstanding.
+
+## Careers and Contact (approved 2026-12-18)
+
+Approved engraved illustrations are cropped to alpha > 4 plus a four-pixel safety guard and scaled proportionally to a maximum 920px dimension; WebP quality 94 with alpha. Source masters retained in the design library: `Open Architectural Doorway with Steps.png` (SHA-256 `0e62d4ded8a627775123951471a2b8efbf5cd92bd60925dd46eb71dc7ab4ee56`) and `Engraved Envelope with Blank Correspondence Card.png` (SHA-256 `cf59a70b81891a6a3da7e41eb211974d80f49393a48a4aee754b06a53136e019`).
+
+| Active asset | Dimensions | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| `assets/images/careers-doorway.webp` | 799 × 920 | 262,134 | `5ba3e5e3df772235f7d2825f49cbc078d5c76000b886a2dcd0bf7225396cc196` |
+| `assets/images/contact-correspondence.webp` | 920 × 742 | 191,008 | `8a79ea34b72f891ab4223617c04287e45d4cfdc7d641044de855e2d2eb3445ee` |
+
+Exact approved preview encodings retained; no existing production illustrations replaced.

@@ -12,6 +12,9 @@
   --header-bottom-padding: 10px;
   --gutter: clamp(24px, 4vw, 40px);
   --column-gap: clamp(28px, 4vw, 48px);
+  --hero-top: 58px;
+  --interior-hero-heading: clamp(45px, 5.2vw, 53px);
+  --interior-hero-heading-mobile: clamp(40px, 8vw, 62px);
   --heading-leading: 1.05;
   --body-leading: 1.35;
 }
@@ -60,7 +63,7 @@ summary::-webkit-details-marker { display: none; }
 .hero .split {
   grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
   --heading-size: clamp(45px, 5.2vw, 68px);
-  padding-block: 58px 52px;
+  padding-block: var(--hero-top) 52px;
 }
 .hero h1 span { display: block; }
 .hero h1 #phrase { color: var(--slate); transition: opacity .45s ease; min-height: 1.05em; }
@@ -101,12 +104,13 @@ footer { border-top: 1px solid var(--rule); padding-block: 28px; font-size: 12px
   }
 }
 @media (min-width: 821px) and (max-height: 800px) {
-  .hero .split { padding-block: 44px 36px; }
+  :root { --hero-top: 44px; }
+  .hero .split { padding-block: var(--hero-top) 36px; }
   .hero .split { --heading-size: clamp(45px, min(5.1vw, 9vh), 68px); }
   .hero .artwork { width: min(100%, 410px, calc((100svh - 165px) * 1127 / 972)); }
 }
 @media (max-width: 820px) {
-  :root { --content-width: 600px; --header-height: 80px; }
+  :root { --content-width: 600px; --header-height: 80px; --hero-top: 38px; }
   .nav { min-height: var(--header-height); flex-wrap: wrap; padding-block: 12px calc(12px + var(--header-bottom-padding)); gap: 12px; }
   .js .nav-toggle { display: inline-flex; align-items: center; gap: 7px; }
   .js .links { display: none; }
@@ -125,14 +129,14 @@ footer { border-top: 1px solid var(--rule); padding-block: 28px; font-size: 12px
     padding-block: 36px;
   }
   .intro .split { justify-content: normal; }
-  .hero .split { padding-block: 38px 36px; }
+  .hero .split { padding-block: var(--hero-top) 36px; }
   .section-copy { display: contents; }
   .section-heading { grid-area: heading; margin: 0; font-size: clamp(35px, 6vw, 50px); }
   .hero .section-heading { font-size: clamp(40px, 8vw, 62px); }
   .section-body { grid-area: body; }
-  .artwork { margin-top: 0; max-width: 480px; }
-  .hero .artwork { max-width: 380px; justify-self: center; }
-  .intro .artwork { max-width: 140px; justify-self: center; }
+  .artwork { margin-top: 0; max-width: 480px; justify-self: start; }
+  .hero .artwork { max-width: 380px; justify-self: start; }
+  .intro .artwork { max-width: 140px; justify-self: start; }
   .offering .artwork, .close .artwork { max-width: 445px; }
   .section-body, .hero .section-body, .intro .section-body { max-width: 600px; }
   .hero .section-body p:not(.sub) { margin-bottom: 20px; }

@@ -3,7 +3,7 @@
 .capabilities .capabilities-hero .section-body p { margin-bottom: 0; }
 /* Preserve the approved three-line desktop title within the fixed-width site shell. */
 @media (min-width: 821px) {
-  .capabilities-hero .split { --heading-size: clamp(45px, 5.2vw, 53px); }
+  .capabilities-hero .split { --heading-size: var(--interior-hero-heading); }
 }
 .capability-selector { padding-block: 48px; display: grid; grid-template-columns: minmax(0, 229px) minmax(0, 1fr); column-gap: var(--column-gap); align-items: start; }
 .module-rail { display: flex; flex-direction: column; gap: 3px; }
