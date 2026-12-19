@@ -51,3 +51,14 @@ The six full-color engraved sector illustrations match the approved V2 preview e
 | `assets/images/sectors/medical-dental.webp` | 411 × 437 | 68,160 | `eb5c5802127f13c5d7546cc90240cc01199183d00ecc40c22851a4f609a0ed46` |
 
 Pax approved the desktop preview and final taxonomy; verified byte-for-byte against the approved preview, dimensions, alpha, reference integrity and title order. Mobile layout defined as two columns at the shared mobile breakpoint; independent mobile visual review outstanding.
+
+## Who We Are (approved 2026-12-18)
+
+Approved navy engraved portrait illustrations, separate from HTML; masters retained privately in the design library (James: `Refined engraved portrait of James.png`, Library ID `libfile_18de508dbc1c8191a6442eead90f4cba`, SHA-256 `86a1e9bd5f9589d8a2226ac86724c51acf1d1f5049740e654c269c74fb4f0570`; William: `William in a navy knit sweater.png`, Library ID `libfile_e858d5cbf9048191903317d96b5fd00d`, SHA-256 `9e207bf56da7580ce7623eb49de0c26c82846628c454e18f5554f7a211badbbf`). Cropped to meaningful alpha bounds plus four-pixel guard and downsampled to a 432 × 540 maximum bounding box; quality-94 WebP with full alpha. Exact approved preview encoding; no recoloring, new generation or distortion. The emblem reuses `assets/images/favicon.webp` at its existing 913 × 1025 native dimensions.
+
+| Active asset | Dimensions | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| `assets/images/founders/james.webp` | 432 × 533 | 77,276 | `a9bd88d2973833028b294becf8d1e70ff5607dc6477384cf659aac4b47f3d783` |
+| `assets/images/founders/william.webp` | 432 × 540 | 89,632 | `2dc911f763392566c1d7808f22154a15ac56a173c61491053bb4d2c17bd9568e` |
+
+QC: user reviewed desktop preview and approved unchanged portrait sizing. Source validation confirmed exact portrait bytes and alpha, intrinsic dimensions, shared CSS and navigation; independent pre-deployment browser rendering unavailable. Live checks pending.
