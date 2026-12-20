@@ -4,50 +4,77 @@
   const button = document.getElementById('send-message');
   const feedback = document.getElementById('form-feedback');
   const container = document.getElementById('turnstile-widget');
-  if (!form || !button || !feedback || !container) return;
-  let token = '', widget = null, sending = false;
-  let loadTimer;
+  const retryButton = document.getElementById('retry-verification');
+  const verificationStatus = document.getElementById('verification-status');
+  if (!form || !button || !feedback || !container || !retryButton || !verificationStatus) return;
+  let token = '', widget = null, sending = false, script = null, loadTimer, challengeTimer;
   const updateButton = () => { button.disabled = sending || !token; };
-  function status(message, fallback = false) {
-    feedback.replaceChildren(document.createTextNode(message));
-    if (fallback) {
-      const link = document.createElement('a');
-      link.href = 'mailto:info@lug.io'; link.textContent = 'info@lug.io'; link.className = 'direct-email';
-      feedback.append(' You can also email ', link, '.');
-    }
+  function status(message) {
+    feedback.textContent = message;
     feedback.hidden = !message;
   }
-  const verificationFailed = () => {
-    clearTimeout(loadTimer); token = ''; updateButton();
-    if (!sending) status('Verification unavailable. Please refresh and try again.', true);
-  };
+  function verifyStatus(message, canRetry = false) {
+    verificationStatus.textContent = message;
+    verificationStatus.hidden = !message;
+    retryButton.hidden = !canRetry;
+  }
+  function verificationFailed(code) {
+    clearTimeout(loadTimer); clearTimeout(challengeTimer);
+    token = ''; updateButton();
+    if (typeof code === 'string' || typeof code === 'number') console.warn('Contact verification:', code);
+    verifyStatus('Verification unavailable. Retry verification to continue.', true);
+    return true;
+  }
+  function pending() {
+    clearTimeout(challengeTimer);
+    token = ''; updateButton();
+    verifyStatus('Verifying…');
+    challengeTimer = setTimeout(() => verifyStatus('Verification is taking longer than expected.', true), 30000);
+  }
   function render() {
     clearTimeout(loadTimer);
-    if (!window.turnstile) { verificationFailed(); return; }
+    if (!window.turnstile) { verificationFailed('api-not-loaded'); return; }
+    if (widget !== null) return;
     try {
+      pending();
       widget = window.turnstile.render(container, {
         sitekey: '0x4AAAAAAG3c-8wYRMDP-mXo',
         action: 'contact', theme: 'light',
         size: container.clientWidth < 300 ? 'compact' : 'flexible',
+        retry: 'auto', 'retry-interval': 8000,
+        'refresh-expired': 'auto', 'refresh-timeout': 'auto',
         callback: value => {
-          token = value; updateButton();
-          if (feedback.textContent.startsWith('Verification unavailable.')) status('');
+          clearTimeout(challengeTimer);
+          token = value; updateButton(); verifyStatus('');
         },
-        'expired-callback': () => { token = ''; updateButton(); },
+        'expired-callback': pending,
         'error-callback': verificationFailed,
         'timeout-callback': verificationFailed,
         'response-field': false
       });
-    } catch { verificationFailed(); }
+    } catch { verificationFailed('render-failed'); }
   }
-  // Use Turnstile's explicit onload callback with the asynchronously loaded script.
-  window.lugTurnstileLoad = render;
-  const script = document.createElement('script');
-  script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=lugTurnstileLoad';
-  script.async = true;
-  script.addEventListener('error', verificationFailed);
-  loadTimer = setTimeout(verificationFailed, 15000);
-  document.head.append(script);
+  function loadVerification() {
+    clearTimeout(loadTimer);
+    pending();
+    if (window.turnstile && typeof window.turnstile.render === 'function') {
+      if (widget !== null) {
+        try { window.turnstile.reset(widget); } catch { verificationFailed('reset-failed'); }
+      } else render();
+      return;
+    }
+    // Cloudflare explicit onload callback, compatible with async loading.
+    window.lugTurnstileLoad = render;
+    if (script) script.remove();
+    script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=lugTurnstileLoad';
+    script.async = true;
+    script.addEventListener('error', () => verificationFailed('script-load-failed'));
+    loadTimer = setTimeout(() => verificationFailed('script-load-timeout'), 20000);
+    document.head.append(script);
+  }
+  retryButton.addEventListener('click', loadVerification);
+  loadVerification();
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (sending || !token || !form.reportValidity()) return;
@@ -64,13 +91,19 @@
       const result = await response.json();
       if (response.ok && result.ok === true) {
         form.reset(); status('Thank you. Your message has been sent.');
+      } else if (response.status === 429) {
+        status('Too many attempts. Please wait a minute and try again.');
+      } else if (response.status === 403) {
+        status('Verification was unsuccessful. Please verify again and retry.');
+      } else if (response.status === 400) {
+        status('Please check the required fields and try again.');
       } else {
-        status(typeof result.message === 'string' ? result.message : 'Unable to send your message. Please try again.', true);
+        status('Unable to send your message. Please try again later.');
       }
-    } catch { status('Unable to send your message. Please try again.', true); }
+    } catch { status('Unable to send your message. Please try again.'); }
     finally {
       sending = false; token = ''; updateButton();
-      if (widget !== null && window.turnstile) window.turnstile.reset(widget);
+      loadVerification();
     }
   });
 })();

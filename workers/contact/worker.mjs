@@ -1,7 +1,4 @@
 // LUG contact endpoint. Secrets are configured only in Cloudflare.
-// Change to false after the end-to-end delivery test.
-const ENABLE_TEST_FORM = false;
-const SITE_KEY = "0x4AAAAAAG3c-8wYRMDP-mXo";
 const ORIGINS = new Set(["https://lug.io", "https://www.lug.io"]);
 const INQUIRIES = {
   "association-management": "Association management",
@@ -58,16 +55,12 @@ export default {
     const url = new URL(request.url);
     if (!ORIGINS.has(url.origin) || url.pathname !== "/api/contact")
       return json(404, "Not found.");
-    if (request.method === "GET" && ENABLE_TEST_FORM && url.search === "?test=1")
-      return new Response(testPage(), {
-        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "X-Content-Type-Options": "nosniff" }
-      });
     if (request.method !== "POST") return json(405, "Method not allowed.");
     if (request.headers.get("Origin") !== url.origin) return json(403, "Invalid origin.");
     if (request.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase() !== "application/json")
       return json(415, "Unsupported submission.");
     const ip = request.headers.get("CF-Connecting-IP");
-    if (!ip || !env.TURNSTILE_SECRET_KEY || !env.EMAIL || !env.CONTACT_RATE_LIMITER)
+    if (!ip || !env.TURNSTILE_SECRET_KEY || !env.EMAIL || !env.CONTACT_RATE_LIMITER || !env.CONTACT_TO_EMAIL || !env.CONTACT_FROM_EMAIL)
       return json(503, "Contact service temporarily unavailable. Please try again later.");
     try {
       const limit = await env.CONTACT_RATE_LIMITER.limit({ key: ip });
@@ -104,8 +97,8 @@ export default {
 
     try {
       const result = await env.EMAIL.send({
-        from: { email: "website@notifications.lug.io", name: "LUG Website" },
-        to: "info@lug.io",
+        from: { email: env.CONTACT_FROM_EMAIL, name: "LUG Website" },
+        to: env.CONTACT_TO_EMAIL,
         replyTo: email,
         subject: "LUG website inquiry: " + INQUIRIES[inquiry],
         text: ["Name: " + name, "Email: " + email, "Organization: " + (organization || "Not provided"),
@@ -116,27 +109,8 @@ export default {
     } catch (error) {
       // Just the provider error code, never submitted content or address.
       console.error("LUG contact delivery failed", typeof error?.code === "string" ? error.code : "unknown");
-      return json(502, "We couldn't send your message. Please try again later or email info@lug.io.");
+      return json(502, "We couldn't send your message. Please try again later.");
     }
   }
 };
 
-function testPage() {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LUG Contact Test</title>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<style>body{font:16px system-ui;margin:30px auto;padding:0 16px;max-width:480px;color:#11204a;background:#f6f5ef}label{display:block;margin:12px 0}input,textarea,select{display:block;width:100%;box-sizing:border-box;font:inherit;padding:8px}button{font:inherit;padding:10px 16px;margin-top:10px}#status{white-space:pre-wrap}</style>
-</head><body><h1>LUG Contact Test</h1>
-<p>Send one test inquiry to info@lug.io to confirm the production delivery path.</p>
-<form id="form"><label>Name<input name="name" required maxlength="150"></label>
-<label>Email<input type="email" name="email" required maxlength="254"></label>
-<label>Organization<input name="organization" maxlength="200"></label>
-<label>Inquiry type<select name="inquiry"><option value="other">Other</option><option value="careers">Careers</option><option value="partnerships">Partnerships</option><option value="association-management">Association management</option></select></label>
-<label>Message<textarea name="message" required maxlength="4000">LUG contact form delivery test.</textarea></label>
-<div class="cf-turnstile" data-sitekey="${SITE_KEY}" data-action="contact"></div>
-<button type="submit">Send test inquiry</button><p id="status" role="status"></p></form>
-<script>document.getElementById("form").addEventListener("submit",async e=>{
-e.preventDefault();const form=e.currentTarget,button=form.querySelector("button"),status=document.getElementById("status"),data=Object.fromEntries(new FormData(form));data.token=data["cf-turnstile-response"];delete data["cf-turnstile-response"];if(!data.token){status.textContent="Complete verification first.";return;}button.disabled=true;try{const r=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const j=await r.json();status.textContent=r.status+" "+j.message;if(j.ok)form.reset();}catch{status.textContent="Network error.";}finally{window.turnstile?.reset();button.disabled=false;}
-});</script></body></html>`;
-}

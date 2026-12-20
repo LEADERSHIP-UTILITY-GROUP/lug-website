@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact Us | Leadership Utility Group</title>
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/images/favicon.png?h=4f75a5d51e">
 <meta name="description" content="Contact Leadership Utility Group about association management, partnerships or careers.">
-<link rel="icon" href="../assets/images/favicon.webp">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css?h=cc9c750b9d">
-<link rel="stylesheet" href="page.css?h=383050b646">
+<link rel="stylesheet" href="page.css?h=af6db7da3e">
 <script src="../assets/js/site.js?h=e1661fef76" defer></script>
-<script src="page.js?h=8ae3a3ea6a" defer></script>
+<script src="page.js?h=0869913841" defer></script>
 </head>
 <body class="contact">
 <header>
@@ -65,12 +66,14 @@
         <div class="honeypot" aria-hidden="true"><label for="website">Leave blank</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" maxlength="200"></div>
         <div class="form-field full verification-field">
           <div id="turnstile-widget"></div>
+          <p id="verification-status" class="form-feedback" role="status">Loading verification…</p>
+          <button type="button" id="retry-verification" class="retry-verification" hidden>Retry verification</button>
         </div>
         <div class="form-actions">
           <button class="cta" type="submit" id="send-message" disabled>Send message <span aria-hidden="true">&rarr;</span></button>
           <p class="form-feedback" id="form-feedback" role="status" tabindex="-1" hidden></p>
         </div>
-        <noscript><p class="form-feedback">Enable JavaScript to submit the form, or email <a class="direct-email" href="mailto:info@lug.io">info@lug.io</a> directly.</p></noscript>
+        <noscript><p class="form-feedback">Please enable JavaScript to submit the contact form.</p></noscript>
       </form>
     </div>
   </section>

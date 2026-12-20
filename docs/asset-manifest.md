@@ -2,7 +2,7 @@
 
 Baseline: deployed normalization commit `e22fb77a4f8238a0f8469113e5aca859562fc8dc` (2026-12-17). Its artwork remains recoverable via Git history. Earlier embedded originals recoverable from `9f260994f1b9754f3daead86cb7bdb475b874b6b`.
 
-All four illustrations carry true alpha transparency and use normal compositing over warm ivory #F8F6F0. Cropped versions retain their visible pixels and original aspect ratios of the artwork, with a two-pixel safety margin to preserve antialiasing. Imperceptible alpha=1 noise outside the hero's visible bounds was excluded. Logo and favicon untouched. Production filenames remain stable; content-hash query parameters invalidate stale cached images when their bytes change.
+All four illustrations carry true alpha transparency and use normal compositing over warm ivory #F8F6F0. Cropped versions retain their visible pixels and original aspect ratios of the artwork, with a two-pixel safety margin to preserve antialiasing. Imperceptible alpha=1 noise outside the hero's visible bounds was excluded. Logo and emblem source were initially untouched. The browser favicon now has a square canvas, as recorded below. Production filenames remain stable; content-hash query parameters invalidate stale cached images when their bytes change.
 
 | Active asset | Dimensions | Bytes | Derived from / change | SHA-256 |
 | --- | --- | ---: | --- | --- |
@@ -73,3 +73,7 @@ Approved engraved illustrations are cropped to alpha > 4 plus a four-pixel safet
 | `assets/images/contact-correspondence.webp` | 920 × 742 | 191,008 | `8a79ea34b72f891ab4223617c04287e45d4cfdc7d641044de855e2d2eb3445ee` |
 
 Exact approved preview encodings retained; no existing production illustrations replaced.
+
+## Browser favicon
+
+`assets/images/favicon.png` is a 64 × 64 transparent square derivative of the unchanged 913 × 1025 WebP emblem. The source is padded to 1025 × 1025 before proportional downsampling; artwork is not stretched. All six active pages use the PNG with a content hash. SHA-256: `4f75a5d51ec1f17eb40749b6425d6696e73144a44b5ce53d0bf1d0141c378031`. The original WebP remains the Who We Are emblem and source of the favicon.

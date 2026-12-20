@@ -39,4 +39,5 @@ body.contact { min-height: 100svh; display: flex; flex-direction: column; }
 .honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .verification-field { min-width: 0; max-width: 100%; }
 .inquiry-form noscript { grid-column: 1/-1; }
-.direct-email { text-decoration: underline; text-underline-offset: 3px; }
+.retry-verification { align-self: flex-start; padding: 7px 0; color: var(--ink); background: transparent; border: 0; font: 600 13px/1.35 var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.retry-verification[hidden] { display: none; }
