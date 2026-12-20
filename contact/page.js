@@ -29,7 +29,10 @@
         sitekey: '0x4AAAAAAG3c-8wYRMDP-mXo',
         action: 'contact', theme: 'light',
         size: container.clientWidth < 300 ? 'compact' : 'flexible',
-        callback: value => { token = value; updateButton(); },
+        callback: value => {
+          token = value; updateButton();
+          if (feedback.textContent.startsWith('Verification unavailable.')) status('');
+        },
         'expired-callback': () => { token = ''; updateButton(); },
         'error-callback': verificationFailed,
         'timeout-callback': verificationFailed,
@@ -37,13 +40,11 @@
       });
     } catch { verificationFailed(); }
   }
+  // Use Turnstile's explicit onload callback with the asynchronously loaded script.
+  window.lugTurnstileLoad = render;
   const script = document.createElement('script');
-  script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=lugTurnstileLoad';
   script.async = true;
-  script.addEventListener('load', () => {
-    if (window.turnstile?.ready) window.turnstile.ready(render);
-    else verificationFailed();
-  });
   script.addEventListener('error', verificationFailed);
   loadTimer = setTimeout(verificationFailed, 15000);
   document.head.append(script);
