@@ -99,3 +99,13 @@ Pax approved the page preview. Three-column editorial layout on desktop, one-col
 ## Website module (approved 2026-12-31)
 
 Added the approved globe glyph (`assets/images/icons/website.svg`) as a reusable 24-unit, 1.65-unit rounded-stroke SVG mask, matching the existing functional glyph taxonomy. Exact approved glyph bytes; no changes to other artwork. The SVG hash is `006a6c1ecb` and updated What We Do stylesheet hash is `4b1f1cca77`. Published in `828149b`; deployed glyph and CSS verified byte-for-byte by SHA-256. [Live responsive QA](https://github.com/LEADERSHIP-UTILITY-GROUP/lug-website/actions/runs/53028042592) passed 7/7 Chromium viewport checks (1920×1080, 1280×800, 1024×768, 768×1024, 390×844, 360×640, 844×390) on both pages, testing all seven module selections per viewport, exact Website copy and bullet list, glyph load, image proportions, wrapper alignment, mobile navigation, no horizontal overflow or page errors. Screenshot contact sheets visually reviewed; post-click full-page captures include the sticky header at its scrolled position. No layout changes needed. Native Safari and physical devices not retested; no contact form changes.
+
+## Legal advisor (approved 2026-12-31)
+
+Joshua Billstein’s approved illustration uses the same navy engraved portrait treatment as the founders, with suit and tie and a transparent background. Source master PNG (1122 × 1402, SHA-256 `959db5f62f8f26ec5e2e2813b7d66753042823d3e756c7dad376846e9e879ce3`) retained privately; the supplied photographic reference is not a production asset. Optimized proportional downsample to 432 × 540, quality-94 WebP, alpha quality 100; approved framing preserved without distortion. Verified composite on warm ivory and asset dimensions/transparency.
+
+| Active asset | Dimensions | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| `assets/images/advisors/joshua.webp` | 432 × 540 | 72,632 | `ec475340ffa308d4338d2d40ad45dc0d403836a93bb8495fe3909f57b1298827` |
+
+Live QA pending deployment.
