@@ -108,4 +108,4 @@ Joshua Billstein’s approved illustration uses the same navy engraved portrait 
 | --- | --- | ---: | --- |
 | `assets/images/advisors/joshua.webp` | 432 × 540 | 72,632 | `ec475340ffa308d4338d2d40ad45dc0d403836a93bb8495fe3909f57b1298827` |
 
-Live QA pending deployment.
+Initial live 7/7 viewport QA passed. One Cloudflare regional edge cached a 404 from an early pre-deployment probe of the exact new image URL, although the unqueried and fresh-query asset responses returned matching WebP bytes. Extend the content-hash reference to `?h=ec475340ffa308d4` without changing the image bytes; final live verification pending.
