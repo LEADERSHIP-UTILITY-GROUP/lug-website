@@ -77,3 +77,20 @@ Exact approved preview encodings retained; no existing production illustrations 
 ## Browser favicon
 
 `assets/images/favicon.png` is a 64 × 64 transparent square derivative of the unchanged 913 × 1025 WebP emblem. The source is padded to 1025 × 1025 before proportional downsampling; artwork is not stretched. All six active pages use the PNG with a content hash. SHA-256: `4f75a5d51ec1f17eb40749b6425d6696e73144a44b5ce53d0bf1d0141c378031`. The original WebP remains the Who We Are emblem and source of the favicon.
+
+## Who We Are guiding principles (approved 2026-12-30)
+
+Three approved full-color engraved principle glyphs, distinct from monochrome navigation icons: handshake (Trust), clock (Efficiency), lighthouse (Peace of Mind). Standalone transparent PNG masters remain private in the design library. WebP quality 94, alpha quality 100; proportional downsampling to approximately 3× the approved rendered sizes. In this case the original transparent canvas is retained intentionally to preserve the approved optical sizing and CSS offsets. No regenerated or recolored artwork.
+
+| Active asset | Dimensions | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| `assets/images/principles/trust-handshake.webp` | 480 × 320 | 40,760 | `877cfba297a3b498ca8cb816118bc44aeb4bbde1f0d2d13a00e86c15a6746d48` |
+| `assets/images/principles/efficiency-clock.webp` | 360 × 360 | 35,394 | `a3d897fce6fecde7951438fad5d736a80ce973a5cfe0ae316c58e56f948d312c` |
+| `assets/images/principles/peace-of-mind-lighthouse.webp` | 360 × 360 | 23,006 | `5cf7a47ee54459436eafc4384c70712951f681d2eb8698f45324a04a490367d3` |
+
+Private masters (SHA-256):
+- `trust-handshake.png` : `349432ad6192c81d146e74fc292c9d6d5b9364d532b1c1207ef1ca7610cc41fd`
+- `efficiency-clock.png` : `671ed7d274aa8fa05969321b6a1a9b32711d6fa4c3b60e78016d4073209cb866`
+- `peace-of-mind-lighthouse.png` : `44f0bba1caf9c193f5cd6a6e11bab17933df6d2a33f972ea7bebc2121f59d998`
+
+Pax approved the page preview. Three-column editorial layout on desktop, one-column principle rows with left-side glyphs at <=820px; narrower glyph/text tracks at <=360px. New production images use intrinsic aspect ratios and content-hash URLs. Source and encoding checks completed; independent multi-viewport rendered QC requires a controllable browser viewport.
