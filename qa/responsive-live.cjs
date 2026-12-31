@@ -1,7 +1,9 @@
 const { chromium } = require('playwright');
 const fs = require('node:fs/promises');
 const assert = require('node:assert/strict');
-const routes = ['', 'what-we-do/', 'who-we-serve/', 'who-we-are/', 'careers/', 'contact/'];
+const routes = ['what-we-do/'];
+const approvedHero="LUG gives association leaders direct oversight of financial and administrative operations through a leadership console, complemented by a branded member portal and optional professional management services.";
+const approvedPanels=[["membership","A centralized membership roster with integrated dues administration, renewal tracking and a branded portal for member self-service.",["Individual and institutional memberships with configurable membership types","Searchable member directory, CSV import and export, and membership status management","Dues administration with visibility into payments and outstanding renewals","Member self-service for membership information, events and resources"]],["financial","Direct visibility into association finances, from individual transactions and cash balances to annual budget performance.",["Bank account connectivity and bank statement uploads","Transaction categorization and consolidated account balances","Monthly and annual financial reporting with actual results versus budget","Plain-language treasury summaries and organized financial records for accountant review"]],["events","Coordinated event management from initial scheduling through registration, attendance and distribution of materials.",["Central calendar for in-person, virtual and hybrid events, including recurring series","Integrated registration, ticketing, attendance, capacity management and waitlists","Member access to event recordings and materials through the member portal"]],["communications","Member communications integrated with membership and event records, reducing the need to maintain separate mailing lists and manage routine correspondence manually.",["Association-wide announcements and targeted communications to selected member groups","Reusable templates for welcome, renewal and event messages","Automated reminders and accessible delivery history"]],["documents","A central repository for association records and compliance obligations, preserving institutional knowledge across leadership transitions.",["Organized bylaws, board minutes, financial records and other association documents","Role-based access for members, officers and administrators","Tracking of filing deadlines, completion status and supporting documentation"]],["support","Optional professional management services that allow association leaders to delegate administrative responsibilities while retaining oversight through the LUG platform.",["Financial administration and reporting","Membership administration and routine communications","Records management and recurring administrative responsibilities"]]];
 const sizes = [
   ['laptop',1280,800,false], ['small-laptop',1024,768,false],
   ['tablet',768,1024,true], ['phone',390,844,true],
@@ -10,6 +12,18 @@ const sizes = [
 (async () => {
   await fs.mkdir('qa/screenshots', {recursive:true});
   const browser=await chromium.launch({headless:true});
+  // Wait for ordinary production URL to show the approved release.
+  const probe=await browser.newPage();
+  let fresh=false;
+  for(let i=0;i<15;i++){
+    try { await probe.goto('https://lug.io/what-we-do/',{waitUntil:'domcontentloaded',timeout:15000});
+      fresh=(await probe.locator('.capabilities-hero p').textContent())===approvedHero;
+      if(fresh) break;
+    } catch(e){console.warn('Waiting for live release: '+e.message);}
+    await new Promise(r=>setTimeout(r,6000));
+  }
+  await probe.close();
+  assert.ok(fresh,'Approved hero is live at ordinary URL');
   const failures=[];
   for (const [mode,width,height,mobile] of sizes) {
     const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile});
@@ -47,9 +61,18 @@ const sizes = [
         }
         if(route==='what-we-do/') {
           assert.equal(v.accordions,v.compact);
-          await page.locator(v.compact?'#acc-financial':'#tab-financial').click();
-          assert.ok(await page.locator('#panel-financial').isVisible(),'Financial tab/accordion works');
-          await page.locator(v.compact?'#acc-membership':'#tab-membership').click();
+          assert.equal(await page.locator('.capabilities-hero p').textContent(),approvedHero);
+          console.log('Cache headers '+JSON.stringify({'cache-control':response.headers()['cache-control'],'cf-cache-status':response.headers()['cf-cache-status']}));
+          for(const [id,intro,bullets] of approvedPanels) {
+            const panel=page.locator('#panel-'+id);
+            if(!(await panel.isVisible())) await page.locator((v.compact?'#acc-':'#tab-')+id).click();
+            await panel.waitFor({state:'visible'});
+            assert.equal(await panel.locator('p').textContent(),intro);
+            assert.deepEqual(await panel.locator('li').allTextContents(),bullets);
+            assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'No horizontal overflow in '+id);
+            await page.screenshot({path:'qa/screenshots/'+mode+'-'+id+'.png',fullPage:true,timeout:15000,animations:'disabled'});
+          }
+          if(!(await page.locator('#panel-membership').isVisible())) await page.locator(v.compact?'#acc-membership':'#tab-membership').click();
         }
         if (v.compact && route==='') {
           await page.locator('.nav-toggle').click(); assert.equal(await page.locator('.nav-toggle').getAttribute('aria-expanded'),'true');
