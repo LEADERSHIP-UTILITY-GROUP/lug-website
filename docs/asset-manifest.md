@@ -30,6 +30,7 @@ The approved taller console illustration is a stylized product representation, n
 | `assets/images/wwd-console.webp` | 1496 × 1157 | 344,426 | `2e7f1fd9205b2fd14a70d6f476290bc2b75b74c0d7dfbe5aba9af50491be3bcd` |
 | `assets/images/icons/membership.svg` | 24 × 24 viewBox | 306 | `abba0596086a4442f8795fb42df3b975420871b1f95b58a61bd52df61214b41d` |
 | `assets/images/icons/financial.svg` | 24 × 24 viewBox | 332 | `079d0c5a2b7f1465851f963351639625714a58352bca7f47a6c4faf376021516` |
+| `assets/images/icons/website.svg` | 24 × 24 viewBox | 261 | `006a6c1ecbdd949eed3e595452ba63eef366c8028ee1fa3ad6ad904275287c6c` |
 | `assets/images/icons/events.svg` | 24 × 24 viewBox | 314 | `98994577c3e6aeaf22d2f0858751ee07e7c3835e8b35e10e1a7557b0c8553dd1` |
 | `assets/images/icons/communications.svg` | 24 × 24 viewBox | 252 | `c5757e3d4813a34404ab620fb7bf09870c42a0fb5fe5da7d73d1278aa9cc65fc` |
 | `assets/images/icons/compliance.svg` | 24 × 24 viewBox | 306 | `c221b350601f623d3baf6f69cf42f7f354dd544e5bc45dae450f6e16afe55294` |
@@ -94,3 +95,7 @@ Private masters (SHA-256):
 - `peace-of-mind-lighthouse.png` : `44f0bba1caf9c193f5cd6a6e11bab17933df6d2a33f972ea7bebc2121f59d998`
 
 Pax approved the page preview. Three-column editorial layout on desktop, one-column principle rows with left-side glyphs at <=820px; narrower glyph/text tracks at <=360px. New production images use intrinsic aspect ratios and content-hash URLs. Source and encoding checks completed. Post-deployment live responsive test (2026-12-30): 36/36 checks passed in headless Chromium via Playwright at 1280×800, 1024×768, 768×1024, 390×844, 360×640 and 844×390, across Home, What We Do, Who We Serve, Who We Are, Careers and Contact. Verified HTTP 200, no horizontal document overflow, loaded images, aligned wrappers, responsive grids, mobile menu interactions, What We Do tabs/accordion, and contact field layout. Screenshot contact sheets visually reviewed. Native Safari/physical-device testing and a new contact delivery test were not performed; contact verification remained pending in automated Chromium. [QA run](https://github.com/LEADERSHIP-UTILITY-GROUP/lug-website/actions/runs/52891341960). This supersedes earlier mobile-review caveats for the six active marketing pages.
+
+## Website module (approved 2026-12-31)
+
+Added the approved globe glyph (`assets/images/icons/website.svg`) as a reusable 24-unit, 1.65-unit rounded-stroke SVG mask, matching the existing functional glyph taxonomy. Exact approved glyph bytes; no changes to other artwork. The SVG hash is `006a6c1ecb` and updated What We Do stylesheet hash is `4b1f1cca77`. Live QA pending release.

@@ -50,6 +50,7 @@
 .module-glyph { width: 21px; height: 21px; background-color: currentColor; mask-repeat: no-repeat; mask-position: center; mask-size: contain; }
 .glyph-membership { mask-image: url("../assets/images/icons/membership.svg?h=abba059608"); }
 .glyph-financial { mask-image: url("../assets/images/icons/financial.svg?h=079d0c5a2b"); }
+.glyph-website { mask-image: url("../assets/images/icons/website.svg?h=006a6c1ecb"); }
 .glyph-events { mask-image: url("../assets/images/icons/events.svg?h=98994577c3"); }
 .glyph-communications { mask-image: url("../assets/images/icons/communications.svg?h=c5757e3d48"); }
 .glyph-compliance { mask-image: url("../assets/images/icons/compliance.svg?h=c221b35060"); }
