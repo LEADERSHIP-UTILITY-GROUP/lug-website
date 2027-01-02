@@ -99,3 +99,14 @@ Pax approved the page preview. Three-column editorial layout on desktop, one-col
 ## Website module (approved 2026-12-31)
 
 Added the approved globe glyph (`assets/images/icons/website.svg`) as a reusable 24-unit, 1.65-unit rounded-stroke SVG mask, matching the existing functional glyph taxonomy. Exact approved glyph bytes; no changes to other artwork. The SVG hash is `006a6c1ecb` and updated What We Do stylesheet hash is `4b1f1cca77`. Published in `828149b`; deployed glyph and CSS verified byte-for-byte by SHA-256. [Live responsive QA](https://github.com/LEADERSHIP-UTILITY-GROUP/lug-website/actions/runs/53028042592) passed 7/7 Chromium viewport checks (1920×1080, 1280×800, 1024×768, 768×1024, 390×844, 360×640, 844×390) on both pages, testing all seven module selections per viewport, exact Website copy and bullet list, glyph load, image proportions, wrapper alignment, mobile navigation, no horizontal overflow or page errors. Screenshot contact sheets visually reviewed; post-click full-page captures include the sticky header at its scrolled position. No layout changes needed. Native Safari and physical devices not retested; no contact form changes.
+
+## Technology provider marks (approved 2027-01-01)
+
+Exact SVG bytes embedded in the approved Privacy & Security and What We Do previews, extracted without geometry or asset-color modifications. What We Do uses CSS grayscale and 45% opacity; Privacy & Security uses the native artwork. The marks identify technology providers, not formal endorsements. Vendor permissions remain unverified; retained on explicit release instruction.
+
+| Asset | SHA-256 | Privacy & Security width | What We Do width |
+| --- | --- | --- | --- |
+| `assets/images/providers/aws.svg` | `0873016fa7229d92ebfc5bc7fcd48bcf6950a7c8c0b1ca0826520da170f82eec` | 57px | — |
+| `assets/images/providers/cloudflare.svg` | `58213804032ed3b6e95728ab1eb3d7384707009b87ff2471516728638d79a339` | 92px | 78px |
+| `assets/images/providers/plaid.svg` | `4246d13f3989b04e3754c31c4f210bafdbba67ef3a0dda5c5b6f38ddc8997c39` | 80px | 64px |
+| `assets/images/providers/stripe.svg` | `c243d6a693df3a3678a8353d89199d0c7fdb5efc7d93983dea77166c5ba75f36` | 65px | 50px |
